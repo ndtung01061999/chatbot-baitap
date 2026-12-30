@@ -1,0 +1,14 @@
+{
+  "name": "chatbot-bai-tap-toan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chatbot tim video giai bai tap cho kenh YouTube Bai Tap Toan",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "danh-gia": "node test/danh-gia.mjs",
+    "du-lieu": "node scripts/cap-nhat-du-lieu.mjs"
+  }
+}

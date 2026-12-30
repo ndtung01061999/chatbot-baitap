@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Tìm video giải bài tập – Bài Tập Toán</title>
+<style>
+  :root {
+    --nen: #f4f6fb;
+    --mat: #ffffff;
+    --chu: #1b2333;
+    --chu-nhat: #5d6880;
+    --vien: #dfe4ee;
+    --nhan: #2f6fed;
+    --nhan-dam: #2259c7;
+    --tren-nhan: #ffffff;
+    --bong-toi: #e9eefb;
+    --loi-nen: #fdecec;
+    --loi-chu: #a12626;
+    --bong: 0 1px 2px rgba(20, 30, 60, .06), 0 4px 14px rgba(20, 30, 60, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --nen: #10141d;
+      --mat: #1a2030;
+      --chu: #e8ecf5;
+      --chu-nhat: #9aa5bd;
+      --vien: #2b3348;
+      --nhan: #6c9bff;
+      --nhan-dam: #8db1ff;
+      --tren-nhan: #0b1220;
+      --bong-toi: #232c42;
+      --loi-nen: #3a1c1f;
+      --loi-chu: #ffb4b4;
+      --bong: 0 1px 2px rgba(0, 0, 0, .3);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--nen);
+    color: var(--chu);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    flex: none;
+    background: var(--mat);
+    border-bottom: 1px solid var(--vien);
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  }
+  .khung { width: 100%; max-width: 720px; margin: 0 auto; }
+  .dau { display: flex; align-items: center; gap: 12px; }
+  .bieu-tuong {
+    flex: none; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--nhan); color: var(--tren-nhan);
+    display: grid; place-items: center; font-weight: 700; font-size: 20px;
+  }
+  h1 { font-size: 17px; margin: 0; line-height: 1.25; }
+  .phu { margin: 0; font-size: 13px; color: var(--chu-nhat); }
+
+  main { flex: 1; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+  #tin { display: flex; flex-direction: column; gap: 12px; }
+  .tin { display: flex; flex-direction: column; gap: 8px; max-width: 88%; }
+  .tin.toi { align-self: flex-end; align-items: flex-end; }
+  .tin.bot { align-self: flex-start; align-items: flex-start; }
+  .bong {
+    padding: 10px 14px; border-radius: 18px;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .toi .bong { background: var(--nhan); color: var(--tren-nhan); border-bottom-right-radius: 6px; }
+  .bot .bong { background: var(--mat); border: 1px solid var(--vien); border-bottom-left-radius: 6px; box-shadow: var(--bong); }
+  .bong.loi { background: var(--loi-nen); color: var(--loi-chu); border-color: transparent; }
+  .bong a { color: var(--nhan-dam); font-weight: 600; }
+
+  .the-video {
+    display: flex; gap: 12px; align-items: center; width: 100%;
+    background: var(--mat); border: 1px solid var(--vien); border-radius: 14px;
+    padding: 8px; text-decoration: none; color: inherit; box-shadow: var(--bong);
+  }
+  .the-video:hover, .the-video:focus-visible { border-color: var(--nhan); }
+  .the-video img {
+    flex: none; width: 120px; aspect-ratio: 16 / 9; object-fit: cover;
+    border-radius: 9px; background: var(--bong-toi);
+  }
+  .the-video .ten {
+    font-size: 14px; font-weight: 600; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .the-video .mo { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--nhan-dam); font-weight: 600; }
+
+  .cham { display: inline-flex; gap: 5px; padding: 4px 0; }
+  .cham i { width: 7px; height: 7px; border-radius: 50%; background: var(--chu-nhat); animation: nhay 1.1s infinite ease-in-out; }
+  .cham i:nth-child(2) { animation-delay: .15s; }
+  .cham i:nth-child(3) { animation-delay: .3s; }
+  @keyframes nhay { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) { .cham i { animation: none; opacity: .6; } }
+
+  #goi-y { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  #goi-y button {
+    font: inherit; font-size: 14px; color: var(--nhan-dam);
+    background: var(--bong-toi); border: 1px solid transparent; border-radius: 999px;
+    padding: 8px 14px; cursor: pointer; text-align: left;
+  }
+  #goi-y button:hover, #goi-y button:focus-visible { border-color: var(--nhan); }
+
+  footer {
+    flex: none; background: var(--mat); border-top: 1px solid var(--vien);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  form { display: flex; gap: 8px; align-items: flex-end; }
+  textarea {
+    flex: 1; resize: none; font: inherit; color: inherit;
+    background: var(--nen); border: 1px solid var(--vien); border-radius: 20px;
+    padding: 10px 14px; max-height: 140px; min-height: 44px; outline: none;
+  }
+  textarea:focus { border-color: var(--nhan); }
+  #gui {
+    flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 22px;
+    background: var(--nhan); color: var(--tren-nhan); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  #gui:disabled { opacity: .5; cursor: default; }
+  .ghi-chu { margin: 6px 2px 0; font-size: 12px; color: var(--chu-nhat); text-align: center; }
+  .an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<header>
+  <div class="khung dau">
+    <div class="bieu-tuong" aria-hidden="true">∑</div>
+    <div>
+      <h1>Bài Tập Toán</h1>
+      <p class="phu">Tìm video giải đúng dạng bài bạn đang làm (lớp 7 đến 11)</p>
+    </div>
+  </div>
+</header>
+
+<main id="vung-cuon">
+  <div class="khung">
+    <div id="tin" role="log" aria-live="polite" aria-label="Cuộc trò chuyện"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="khung">
+    <form id="mau" autocomplete="off">
+      <label class="an" for="o-nhap">Câu hỏi của bạn</label>
+      <textarea id="o-nhap" rows="1" maxlength="1000" placeholder="Ví dụ: lớp 10, tìm parabol đi qua 3 điểm" enterkeyhint="send"></textarea>
+      <button id="gui" type="submit">Gửi</button>
+    </form>
+    <p class="ghi-chu">Chatbot chỉ gợi ý video của kênh, không tự giải bài.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const GOI_Y = [
+    "Lớp 10: tìm parabol đi qua 3 điểm",
+    "Lớp 9: bài Vi-ét tính tổng và tích hai nghiệm",
+    "Lớp 11: tính giới hạn dãy số",
+    "Mình muốn ôn thi học kì 2 toán 10",
+  ];
+  const LOI_CHAO = "Chào bạn! Bạn đang làm bài toán lớp mấy, dạng gì? Cứ tả bằng lời của bạn, mình sẽ tìm video của kênh giải đúng dạng đó.";
+  const LOI_MANG = "Không kết nối được tới máy chủ. Bạn kiểm tra mạng rồi thử lại nhé.";
+  const LOI_CHUNG = "Có lỗi xảy ra. Bạn thử lại sau một lát nhé.";
+
+  const khungTin = document.getElementById("tin");
+  const vungCuon = document.getElementById("vung-cuon");
+  const mau = document.getElementById("mau");
+  const oNhap = document.getElementById("o-nhap");
+  const nutGui = document.getElementById("gui");
+
+  // Lich su hoi thoai giu o trinh duyet va gui kem moi cau hoi (server khong luu gi).
+  const TOI_DA_MUC = 12;
+  const TOI_DA_KY_TU = 2000;
+  const lichSu = []; // [{ vai: "user" | "model", noiDung }]
+  function nhoLuot(cauHoi, traLoi) {
+    lichSu.push({ vai: "user", noiDung: cauHoi }, { vai: "model", noiDung: traLoi });
+    while (lichSu.length > TOI_DA_MUC) lichSu.splice(0, 2);
+  }
+  function catNgan(chu) {
+    return Array.from(chu).slice(0, TOI_DA_KY_TU).join("");
+  }
+
+  function phanTu(the, lop, chu) {
+    const p = document.createElement(the);
+    if (lop) p.className = lop;
+    if (chu !== undefined) p.textContent = chu;
+    return p;
+  }
+
+  // Chi cho bam vao link YouTube (https). Moi thu khac hien nguyen van.
+  function laLinkYoutube(chu) {
+    try {
+      const u = new URL(chu);
+      return u.protocol === "https:" && /^(?:www\.|m\.)?(?:youtube\.com|youtu\.be)$/.test(u.hostname);
+    } catch {
+      return false;
+    }
+  }
+
+  // Dien chu vao bong tin bang textContent / text node; link thanh the <a> mo tab moi.
+  function dienChu(bong, chu) {
+    const re = /https:\/\/[^\s<>"'()\[\]{}]+/g;
+    let viTri = 0;
+    for (const khop of chu.matchAll(re)) {
+      let link = khop[0];
+      const duoi = link.match(/[.,;:!?…]+$/);
+      if (duoi) link = link.slice(0, -duoi[0].length);
+      if (!laLinkYoutube(link)) continue;
+      bong.append(chu.slice(viTri, khop.index));
+      const a = phanTu("a", "", link);
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      bong.append(a);
+      viTri = khop.index + link.length;
+    }
+    bong.append(chu.slice(viTri));
+  }
+
+  function theVideo(v) {
+    if (!v || typeof v.id !== "string" || !/^[\w-]{6,20}$/.test(v.id)) return null;
+    const a = phanTu("a", "the-video");
+    a.href = "https://youtu.be/" + v.id;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    const anh = document.createElement("img");
+    anh.src = "https://i.ytimg.com/vi/" + v.id + "/mqdefault.jpg";
+    anh.alt = "";
+    anh.loading = "lazy";
+    anh.width = 120;
+    anh.height = 68;
+    const ben = phanTu("div");
+    ben.append(phanTu("div", "ten", String(v.ten ?? "Video của kênh")), phanTu("span", "mo", "Mở video ▸"));
+    a.append(anh, ben);
+    return a;
+  }
+
+  function cuonXuong() {
+    vungCuon.scrollTop = vungCuon.scrollHeight;
+  }
+
+  function themTin(ai, chu, { videos = [], loi = false } = {}) {
+    const tin = phanTu("div", "tin " + ai);
+    const bong = phanTu("div", "bong" + (loi ? " loi" : ""));
+    if (ai === "bot" && !loi) dienChu(bong, chu);
+    else bong.textContent = chu;
+    tin.append(bong);
+    for (const v of videos) {
+      const the = theVideo(v);
+      if (the) tin.append(the);
+    }
+    khungTin.append(tin);
+    cuonXuong();
+    return tin;
+  }
+
+  function themDangCho() {
+    const tin = phanTu("div", "tin bot");
+    const bong = phanTu("div", "bong");
+    const cham = phanTu("span", "cham");
+    cham.setAttribute("role", "status");
+    cham.setAttribute("aria-label", "Đang tìm video");
+    cham.append(phanTu("i"), phanTu("i"), phanTu("i"));
+    bong.append(cham);
+    tin.append(bong);
+    khungTin.append(tin);
+    cuonXuong();
+    return tin;
+  }
+
+  let dangGui = false;
+
+  async function gui(cauHoi) {
+    cauHoi = cauHoi.trim();
+    if (!cauHoi || dangGui) return;
+    dangGui = true;
+    nutGui.disabled = true;
+    document.getElementById("goi-y")?.remove();
+    themTin("toi", cauHoi);
+    oNhap.value = "";
+    chinhCao();
+    const cho = themDangCho();
+
+    try {
+      const hoi = (kemLichSu) =>
+        fetch("/api/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ cauHoi, lichSu: kemLichSu ? lichSu : [] }),
+        });
+      let phanHoi = await hoi(true);
+      // Server tu choi (400) khi dang kem lich su: bo lich su va hoi lai mot lan, de khong bi ket den khi tai lai trang.
+      if (phanHoi.status === 400 && lichSu.length > 0) {
+        lichSu.length = 0;
+        phanHoi = await hoi(false);
+      }
+      let than = null;
+      try {
+        than = await phanHoi.json();
+      } catch { /* khong phai JSON */ }
+      cho.remove();
+      if (phanHoi.ok && than && typeof than.traLoi === "string") {
+        themTin("bot", than.traLoi, { videos: Array.isArray(than.videos) ? than.videos : [] });
+        nhoLuot(catNgan(cauHoi), catNgan(than.traLoi));
+      } else {
+        themTin("bot", than && typeof than.loi === "string" ? than.loi : LOI_CHUNG, { loi: true });
+      }
+    } catch {
+      cho.remove();
+      themTin("bot", LOI_MANG, { loi: true });
+    } finally {
+      dangGui = false;
+      nutGui.disabled = false;
+      if (matchMedia("(pointer: fine)").matches) oNhap.focus();
+    }
+  }
+
+  function chinhCao() {
+    oNhap.style.height = "auto";
+    oNhap.style.height = Math.min(oNhap.scrollHeight + 2, 140) + "px";
+  }
+
+  mau.addEventListener("submit", (e) => {
+    e.preventDefault();
+    gui(oNhap.value);
+  });
+  oNhap.addEventListener("input", chinhCao);
+  oNhap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      gui(oNhap.value);
+    }
+  });
+
+  // Loi chao va cau hoi goi y
+  const chao = themTin("bot", LOI_CHAO);
+  const goiY = phanTu("div");
+  goiY.id = "goi-y";
+  for (const cau of GOI_Y) {
+    const nut = phanTu("button", "", cau);
+    nut.type = "button";
+    nut.addEventListener("click", () => gui(cau));
+    goiY.append(nut);
+  }
+  chao.append(goiY);
+})();
+</script>
+</body>
+</html>

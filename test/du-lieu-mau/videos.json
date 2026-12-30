@@ -1,0 +1,7 @@
+[
+  { "id": "aaaaaaaaa01", "ten": "10 11 B 9 a Đồ thị Parabol đi qua 3 điểm Hệ phương trình 3 ẩn", "link": "https://youtu.be/aaaaaaaaa01", "lop": 10, "lopSuyDoan": false, "chuDe": ["Hàm số bậc hai"] },
+  { "id": "aaaaaaaaa02", "ten": "10 11 B 10 Tìm đỉnh và trục đối xứng của Parabol", "link": "https://youtu.be/aaaaaaaaa02", "lop": 10, "lopSuyDoan": false, "chuDe": ["Hàm số bậc hai"] },
+  { "id": "bbbbbbbbb01", "ten": "9 5 B 3 Hệ thức Vi-ét tính tổng và tích hai nghiệm", "link": "https://youtu.be/bbbbbbbbb01", "lop": 9, "lopSuyDoan": false, "chuDe": ["Phương trình bậc hai", "Ôn thi vào 10"] },
+  { "id": "ccccccccc01", "ten": "11 3 B 1 Giới hạn dãy số dạng vô cùng trên vô cùng", "link": "https://youtu.be/ccccccccc01", "lop": 11, "lopSuyDoan": true, "chuDe": [] },
+  { "id": "dddd-dd_d01", "ten": "Video chưa rõ lớp về tỉ lệ thức", "link": "https://youtu.be/dddd-dd_d01", "lop": null, "lopSuyDoan": false, "chuDe": [] }
+]
